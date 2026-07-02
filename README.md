@@ -2,6 +2,10 @@
 
 App de escritorio para DJs, construida con Electron + React + TypeScript.
 
+## Acceso con usuario y contraseña
+
+Al abrir la app por primera vez se te pide **crear una cuenta local** (usuario + contraseña). La contraseña nunca se guarda en texto plano: se almacena como hash `scrypt` con salt aleatorio, en un archivo separado en el equipo del usuario. En los siguientes inicios se pide iniciar sesión con esas credenciales. Si olvidas la contraseña, la opción "Olvidé mi contraseña" borra la cuenta local para crear una nueva (no hay recuperación remota: todo vive en tu propio equipo).
+
 ## Qué hace
 
 1. **Mi biblioteca** — apunta a las carpetas donde ya tienes tu música y PulseKey:

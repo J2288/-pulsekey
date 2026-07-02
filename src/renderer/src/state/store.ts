@@ -3,9 +3,23 @@ import type { AppSettings, JamendoTrack, Track } from '@shared/types'
 
 export type Page = 'library' | 'download' | 'settings'
 
+export type AuthStatus = 'loading' | 'needsRegister' | 'needsLogin' | 'authenticated'
+
+interface AuthState {
+  status: AuthStatus
+  username: string | null
+}
+
 interface PulseKeyState {
   page: Page
   setPage: (page: Page) => void
+
+  auth: AuthState
+  initAuth: () => Promise<void>
+  register: (username: string, password: string) => Promise<void>
+  login: (username: string, password: string) => Promise<void>
+  logout: () => void
+  resetAccount: () => Promise<void>
 
   settings: AppSettings | null
   loadSettings: () => Promise<void>
@@ -30,6 +44,25 @@ interface PulseKeyState {
 export const useStore = create<PulseKeyState>((set, get) => ({
   page: 'library',
   setPage: (page) => set({ page }),
+
+  auth: { status: 'loading', username: null },
+  initAuth: async () => {
+    const hasAccount = await window.pulsekey.auth.hasAccount()
+    set({ auth: { status: hasAccount ? 'needsLogin' : 'needsRegister', username: null } })
+  },
+  register: async (username, password) => {
+    const result = await window.pulsekey.auth.register(username, password)
+    set({ auth: { status: 'authenticated', username: result.username } })
+  },
+  login: async (username, password) => {
+    const result = await window.pulsekey.auth.login(username, password)
+    set({ auth: { status: 'authenticated', username: result.username } })
+  },
+  logout: () => set({ auth: { status: 'needsLogin', username: null } }),
+  resetAccount: async () => {
+    await window.pulsekey.auth.resetAccount()
+    set({ auth: { status: 'needsRegister', username: null } })
+  },
 
   settings: null,
   loadSettings: async () => {

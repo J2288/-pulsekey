@@ -9,6 +9,8 @@ const ITEMS: { id: Page; label: string; icon: string }[] = [
 export function Sidebar(): JSX.Element {
   const page = useStore((s) => s.page)
   const setPage = useStore((s) => s.setPage)
+  const username = useStore((s) => s.auth.username)
+  const logout = useStore((s) => s.logout)
 
   return (
     <nav className="sidebar">
@@ -23,6 +25,13 @@ export function Sidebar(): JSX.Element {
           {item.label}
         </button>
       ))}
+      <div className="sidebar-footer">
+        <span className="sidebar-user">{username}</span>
+        <button className="sidebar-item" onClick={logout}>
+          <span className="sidebar-icon">⏻</span>
+          Cerrar sesión
+        </button>
+      </div>
     </nav>
   )
 }

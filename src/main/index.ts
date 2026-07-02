@@ -3,6 +3,7 @@ import { join } from 'path'
 import { registerSettingsIpc } from './ipc/settings'
 import { registerLibraryIpc } from './ipc/library'
 import { registerJamendoIpc } from './ipc/jamendo'
+import { registerAuthIpc } from './ipc/auth'
 
 function createWindow(): void {
   const win = new BrowserWindow({
@@ -39,6 +40,7 @@ app.whenReady().then(() => {
   registerSettingsIpc()
   registerLibraryIpc()
   registerJamendoIpc()
+  registerAuthIpc()
 
   createWindow()
 

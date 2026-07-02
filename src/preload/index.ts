@@ -10,6 +10,14 @@ import type {
 } from '@shared/types'
 
 const api = {
+  auth: {
+    hasAccount: (): Promise<boolean> => ipcRenderer.invoke('auth:hasAccount'),
+    register: (username: string, password: string): Promise<{ username: string }> =>
+      ipcRenderer.invoke('auth:register', { username, password }),
+    login: (username: string, password: string): Promise<{ username: string }> =>
+      ipcRenderer.invoke('auth:login', { username, password }),
+    resetAccount: (): Promise<boolean> => ipcRenderer.invoke('auth:resetAccount')
+  },
   settings: {
     get: (): Promise<AppSettings> => ipcRenderer.invoke('settings:get'),
     update: (patch: Partial<AppSettings>): Promise<AppSettings> =>
