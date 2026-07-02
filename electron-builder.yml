@@ -1,0 +1,13 @@
+appId: com.pulsekey.app
+productName: PulseKey
+directories:
+  buildResources: build
+files:
+  - out/**/*
+mac:
+  category: public.app-category.music
+win:
+  target: nsis
+linux:
+  target: AppImage
+  category: Audio
